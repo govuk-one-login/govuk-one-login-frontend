@@ -21,6 +21,7 @@
       "options": {
         "command": "biome format packages/frontend-ui/src"
       }
-    }
+    },
+    "test:dependencies": {}
   }
 }

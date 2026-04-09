@@ -25,8 +25,8 @@
       "conventionalCommits": true,
       "updateDependents": "never",
       "versionActionsOptions": {
-      "installArgs": "--legacy-peer-deps"
-    }
+        "installArgs": "--legacy-peer-deps"
+      }
     }
   },
   "targets": {
@@ -40,25 +40,52 @@
   "targetDefaults": {
     "@nx/js:tsc": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["default", "^default"]
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "default",
+        "^default"
+      ]
     },
     "build": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["default", "^default"]
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "default",
+        "^default"
+      ]
     },
     "lint": {
       "cache": true,
-      "inputs": ["default", "{workspaceRoot}/biome.json"]
+      "inputs": [
+        "default",
+        "{workspaceRoot}/biome.json"
+      ]
     },
     "format": {
       "cache": true,
-      "inputs": ["default", "{workspaceRoot}/biome.json"]
+      "inputs": [
+        "default",
+        "{workspaceRoot}/biome.json"
+      ]
     },
     "format:check": {
       "cache": true,
-      "inputs": ["default", "{workspaceRoot}/biome.json"]
+      "inputs": [
+        "default",
+        "{workspaceRoot}/biome.json"
+      ]
+    },
+    "test:dependencies": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "knip --production --config ../../configDefaults/knip.json",
+        "cwd": "{projectRoot}"
+      }
     }
   },
   "$schema": "./node_modules/nx/schemas/nx-schema.json",

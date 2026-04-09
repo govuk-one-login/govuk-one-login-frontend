@@ -3,7 +3,7 @@ import _ from "lodash";
 import logger from "./logger.js";
 import type { EventKey, Events, Options } from "./types.js";
 
-export const getDefaultSQSClient = _.memoize(
+const getDefaultSQSClient = _.memoize(
   () => new SQSClient({ region: "eu-west-2" }),
 );
 
