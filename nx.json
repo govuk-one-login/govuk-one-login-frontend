@@ -83,7 +83,7 @@
       "cache": true,
       "executor": "nx:run-commands",
       "options": {
-        "command": "knip --production --config ../../configDefaults/knip.json",
+        "command": "knip --production --config ../../knip.json",
         "cwd": "{projectRoot}"
       }
     }
