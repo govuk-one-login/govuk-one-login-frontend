@@ -22,24 +22,12 @@ const globals = {
     return obj !== null && typeof obj === "object" && !Array.isArray(obj);
   },
 
-  isString(str: unknown) {
-    return typeof str === "string";
-  },
-
-  isNumber(num: unknown) {
-    return typeof num === "number";
-  },
-
   isBoolean(bool: unknown) {
     return typeof bool === "boolean";
   },
 
   startsWith(str: unknown, substr: string) {
     return typeof str === "string" && str.startsWith(substr);
-  },
-
-  endsWith(str: unknown, substr: string) {
-    return typeof str === "string" && str.endsWith(substr);
   },
 
   merge(...src: Array<object | undefined>) {
@@ -232,25 +220,6 @@ const globals = {
     }
     console.debug("globals: hmpoGetOptions", params, type, options);
     return options;
-  },
-
-  hmpoTranslateExtraFieldContent(
-    ctx: Context,
-    params: Params,
-    fieldKey: Key,
-    optional = false,
-  ) {
-    const translate = ctx("translate") as TranslateFn;
-    const contentKey = `fields.${params.contentKey || params.id}`;
-    const key = `${contentKey}.${fieldKey}`;
-    const translation = translate(key, { self: !optional });
-    console.debug(
-      "globals: hmpoTranslateExtraFieldContent",
-      params,
-      fieldKey,
-      translation,
-    );
-    return translation === `[${key}]` ? undefined : translation;
   },
 
   hmpoGetValue(ctx: Context, params: Params) {
