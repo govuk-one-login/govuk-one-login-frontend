@@ -98,9 +98,6 @@
           enableSelectContentTracking: true,
           cookieDomain: "localhost",
           logLevel: 'debug',
-          experiments: [
-            { experimentID: "Auth signing journey testing", experimentGroup: new URLSearchParams(location.search).get("group") || "A" }
-          ],
         }
       );
     </script>
