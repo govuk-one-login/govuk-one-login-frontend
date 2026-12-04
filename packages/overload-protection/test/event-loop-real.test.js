@@ -17,6 +17,7 @@ const block = (ms) => {
 const isShed = (middleware) => {
   let status;
   const res = {
+    setHeader: () => res,
     status(code) {
       status = code;
       return res;
