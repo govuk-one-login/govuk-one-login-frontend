@@ -5,6 +5,7 @@ import type {
   GTMInitInterface,
   PageViewEventInterface,
 } from "../../analytics/pageViewTracker/pageViewTracker.interface";
+import { getStoredExperiments } from "../experimentsUtil/experiments";
 import { stripPIIFromString } from "../piiRemoverUtil/piiRemover";
 
 declare global {
@@ -75,7 +76,11 @@ export const pushToDataLayer = (
   window.dataLayer = window.dataLayer || [];
 
   try {
-    window.dataLayer.push(stripPIIFromEvent(event));
+    // experiments are developer-defined, so attached after PII stripping
+    window.dataLayer.push({
+      ...stripPIIFromEvent(event),
+      experiments: getStoredExperiments(),
+    });
   } catch (err) {
     logger.error("Error in pushToDataLayer", err);
   }

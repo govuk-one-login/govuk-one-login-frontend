@@ -1,5 +1,6 @@
 import logger from "loglevel";
 import { Cookie, hasConsentForAnalytics } from "../../cookie/cookie";
+import { storeExperiments } from "../../utils/experimentsUtil/experiments";
 import { pushToDataLayer } from "../../utils/pushToDataLayerUtil/pushToDataLayer";
 import { FormChangeTracker } from "../formChangeTracker/formChangeTracker";
 import { trackFormError } from "../formErrorTracker/formErrorTracker";
@@ -46,6 +47,8 @@ export class Analytics {
       options.enableSelectContentTracking,
     );
     this.enableFormErrorTracking = Boolean(options.enableFormErrorTracking);
+
+    storeExperiments(options.experiments);
 
     this.pageViewTracker = new PageViewTracker({
       enableGa4Tracking: options.enableGa4Tracking,

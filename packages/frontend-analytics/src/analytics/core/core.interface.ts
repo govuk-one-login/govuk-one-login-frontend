@@ -1,4 +1,5 @@
 import type { LogLevelNames } from "loglevel";
+import type { Experiment } from "../../utils/experimentsUtil/experiments";
 
 export interface AppConfigInterface {
   ga4ContainerId: string;
@@ -18,4 +19,5 @@ export interface OptionsInterface {
   enablePageViewTracking?: boolean;
   enableSelectContentTracking?: boolean;
   logLevel?: LogLevelNames;
+  experiments?: Experiment[];
 }
