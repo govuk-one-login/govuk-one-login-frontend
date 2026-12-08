@@ -43,6 +43,11 @@
       "dependsOn": ["^build"],
       "inputs": ["default", "^default"]
     },
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"]
+    },
     "lint": {
       "cache": true,
       "inputs": ["default", "{workspaceRoot}/biome.json"]
