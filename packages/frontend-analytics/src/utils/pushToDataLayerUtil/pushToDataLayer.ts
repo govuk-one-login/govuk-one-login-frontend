@@ -5,6 +5,7 @@ import type {
   GTMInitInterface,
   PageViewEventInterface,
 } from "../../analytics/pageViewTracker/pageViewTracker.interface";
+import { getStoredExperiments } from "../experimentsUtil/experiments";
 import { stripPIIFromString } from "../piiRemoverUtil/piiRemover";
 
 declare global {
@@ -75,7 +76,20 @@ export const pushToDataLayer = (
   window.dataLayer = window.dataLayer || [];
 
   try {
-    window.dataLayer.push(stripPIIFromEvent(event));
+    // experiments are developer-defined, so attached after PII stripping
+    const sanitisedEvent = {
+      ...stripPIIFromEvent(event),
+      experiments: getStoredExperiments(),
+    };
+
+    /**
+     * Stringify used here to "take a snapshot",
+     * because otherwise object data can get manipulated/lost
+     * on page transitions in browser.
+     */
+    logger.debug(JSON.stringify(sanitisedEvent));
+
+    window.dataLayer.push(sanitisedEvent);
   } catch (err) {
     logger.error("Error in pushToDataLayer", err);
   }

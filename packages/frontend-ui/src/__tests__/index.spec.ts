@@ -447,6 +447,6 @@ describe("addFrontendUiGlobals", () => {
     Object.keys(globals).forEach((global) => {
       expect(addGlobal).toHaveBeenCalledWith(global, expect.any(Function));
     });
-    expect(addGlobal).toHaveBeenCalledTimes(24);
+    expect(addGlobal).toHaveBeenCalledTimes(20);
   });
 });

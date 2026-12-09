@@ -48,3 +48,23 @@ which makes available all the javascript functions described above on the global
 We then call our `appInit` (`src/index.ts`) function (which is now accessible on the global window
 object) in the same base nunjucks template which initialises analytics and the cookie banner. We pass the `containerId`s and `enableGa4Tracking` as parameters, `enableGa4Tracking`, `enableUaTracking` and `domain` as options;
 these values can be injected by your `setLocal` middleware functions which grabs these values from the current environment.
+
+## Experiments (A/B testing)
+
+Pass an `experiments` array to `appInit` options (default `[]`):
+
+```js
+window.DI.appInit(
+  { ga4ContainerId: "GTM-XXXX", uaContainerId: "" },
+  {
+    enableGa4Tracking: true,
+    experiments: [
+      { experimentID: "Auth signing journey testing", experimentGroup: "B" },
+    ],
+  },
+);
+```
+
+- Experiments are stored in `sessionStorage` (key `di_analytics_experiments`) so they follow the user through the session.
+- `experimentID` is unique: initialising with an ID that already exists overwrites its `experimentGroup` (logged at debug level).
+- Every event pushed to the `dataLayer` includes the full stored `experiments` list.

@@ -32,6 +32,7 @@ function appInit(
     enablePageViewTracking: false,
     enableSelectContentTracking: false,
     logLevel: "info",
+    experiments: [],
   });
 
   logger.setLevel(defaultedOptions.logLevel!);

@@ -11,7 +11,6 @@
       "frontend-analytics",
       "frontend-asset-loader",
       "frontend-device-intelligence",
-      "frontend-language-toggle",
       "frontend-passthrough-headers",
       "frontend-ui",
       "frontend-vital-signs",
@@ -40,6 +39,11 @@
   },
   "targetDefaults": {
     "@nx/js:tsc": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"]
+    },
+    "build": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["default", "^default"]

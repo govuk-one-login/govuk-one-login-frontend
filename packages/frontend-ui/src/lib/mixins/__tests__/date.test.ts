@@ -1,5 +1,5 @@
 import type { NextFunction, Response } from "express";
-import _ from "underscore";
+import _ from "lodash";
 import type { Mock } from "vitest";
 import type {
   DateField,
@@ -88,7 +88,6 @@ describe("Date Mixin", () => {
   });
 
   it("exports a function", () => {
-    // @ts-ignore - toBeTypeOf is a valid vitest matcher, blocked by jest-axe pulling in @types/jest
     expect(DateMixin).toBeTypeOf("function");
   });
 
