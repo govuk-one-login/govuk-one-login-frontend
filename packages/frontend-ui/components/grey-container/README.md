@@ -25,6 +25,47 @@ For the translations object to work, your i18n locale files must include a `grey
 }
 ```
 
+## Using multiple instances with different text
+
+If you need more than one grey container on a page with different content, define a separate translation key for each instance in your service's locale files. The component doesn't look up a fixed key — it reads `.heading`, `.text`, and `.buttonText` from whatever object you pass, so this works with no changes to the component.
+
+**`locales/en/translation.json`**
+
+```json
+{
+  "greyContainerA": {
+    "heading": "Do thing A",
+    "text": "Description for A.",
+    "buttonText": "Start A"
+  },
+  "greyContainerB": {
+    "heading": "Do thing B",
+    "text": "Description for B.",
+    "buttonText": "Start B"
+  }
+}
+```
+
+**`locales/cy/translation.json`** — same keys with Welsh values.
+
+Then pass the relevant key to each instance:
+
+```njk
+{% from "frontend-ui/build/components/grey-container/macro.njk" import frontendUiGreyContainer %}
+
+{{ frontendUiGreyContainer({
+  translations: translations.translation.greyContainerA,
+  buttonHref: "/a"
+}) }}
+
+{{ frontendUiGreyContainer({
+  translations: translations.translation.greyContainerB,
+  buttonHref: "/b"
+}) }}
+```
+
+This keeps translations working for every instance, including Welsh.
+
 ## Parameters
 
 | Name | Type | Required | Description |
@@ -59,7 +100,7 @@ This component uses GOV.UK Frontend utility classes on the HTML element for mobi
 
 | Property | Value |
 |----------|-------|
-| Background colour | `govuk-colour("light-grey")` (`#f3f2f1` / black-tint-95) |
+| Background colour | `govuk-tint(govuk-colour("black"), 95)` (`#f3f3f3` / black-tint-95) |
 | padding-bottom | `0` |
 | Gap | `0` |
 | Desktop padding-left | `govuk-spacing(6)` (30px) |

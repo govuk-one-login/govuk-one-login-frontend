@@ -64,7 +64,7 @@ test.describe("Grey Container functional", () => {
     const bgColour = await greyContainer.evaluate(
       (el) => getComputedStyle(el).backgroundColor,
     );
-    // black-tint-95 = #f3f2f1 → rgb(243, 242, 241)
-    expect(bgColour).toBe("rgb(243, 242, 241)");
+    // black-tint-95 = #f3f3f3 → rgb(243, 243, 243)
+    expect(bgColour).toBe("rgb(243, 243, 243)");
   });
 });
