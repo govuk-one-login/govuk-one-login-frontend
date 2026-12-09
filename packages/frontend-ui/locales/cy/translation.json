@@ -78,5 +78,10 @@
   },
   "stepCard": {
     "header": "Cwblhewch y camau canlynol"
+  },
+  "greyContainer": {
+    "heading": "Gorffennwch yr hyn roeddech am ei wneud",
+    "text": "Rhaid i chi barhau i'r gwasanaeth ar gyfer y camau nesaf.",
+    "buttonText": "Parhau i'r gwasanaeth"
   }
 }

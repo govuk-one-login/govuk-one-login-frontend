@@ -1,0 +1,11 @@
+{% extends "common/base.njk" %}
+{% from "frontend-ui/build/components/grey-container/macro.njk" import frontendUiGreyContainer %}
+
+{% block content %}
+  <h1 class="govuk-heading-l">Now continue to the service</h1>
+  <p class="govuk-body">You've proved your identity.</p>
+  {{ frontendUiGreyContainer({
+    translations: translations.translation.greyContainer,
+    buttonHref: "#"
+  }) }}
+{% endblock %}

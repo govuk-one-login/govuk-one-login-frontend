@@ -1,0 +1,15 @@
+{% set greyContainer = params.translations %}
+
+<div class="grey-container govuk-!-padding-top-6 govuk-!-static-padding-left-3 govuk-!-static-padding-right-3 govuk-!-static-margin-bottom-1">
+  {% if greyContainer.heading %}
+    <h2 class="govuk-heading-m">{{ greyContainer.heading }}</h2>
+  {% endif %}
+  {% if greyContainer.text %}
+    <p class="govuk-body">{{ greyContainer.text }}</p>
+  {% endif %}
+  {% if greyContainer.buttonText %}
+    <a href="{{ params.buttonHref | default('#') }}" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+      {{ greyContainer.buttonText }}
+    </a>
+  {% endif %}
+</div>

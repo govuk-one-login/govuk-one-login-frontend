@@ -227,7 +227,8 @@
         "step-card": "Step card (cy)",
         "submit": "Submit button (cy)",
         "text": "Text input (cy)",
-        "warning-text": "Warning text (cy)"
+        "warning-text": "Warning text (cy)",
+        "grey-container": "Grey container (cy)"
       }
     },
     "html": {
