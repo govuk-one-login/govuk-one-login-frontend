@@ -59,7 +59,7 @@ This component uses GOV.UK Frontend utility classes on the HTML element for mobi
 
 | Property | Value |
 |----------|-------|
-| Background colour | `govuk-colour("light-grey")` (`#f3f2f1` / black-tint-95) |
+| Background colour | `govuk-tint(govuk-colour("black"), 95)` (`#f3f3f3` / black-tint-95) |
 | padding-bottom | `0` |
 | Gap | `0` |
 | Desktop padding-left | `govuk-spacing(6)` (30px) |
