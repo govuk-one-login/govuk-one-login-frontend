@@ -77,10 +77,19 @@ export const pushToDataLayer = (
 
   try {
     // experiments are developer-defined, so attached after PII stripping
-    window.dataLayer.push({
+    const sanitisedEvent = {
       ...stripPIIFromEvent(event),
       experiments: getStoredExperiments(),
-    });
+    };
+
+    /**
+     * Stringify used here to "take a snapshot",
+     * because otherwise object data can get manipulated/lost
+     * on page transitions in browser.
+     */
+    logger.debug(JSON.stringify(sanitisedEvent));
+
+    window.dataLayer.push(sanitisedEvent);
   } catch (err) {
     logger.error("Error in pushToDataLayer", err);
   }
