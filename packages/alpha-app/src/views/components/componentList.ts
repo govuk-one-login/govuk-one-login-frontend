@@ -5,6 +5,7 @@ export default [
   "date",
   "details",
   "form",
+  "grey-container",
   "html",
   "inset-text",
   "radios",

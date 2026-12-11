@@ -1,0 +1,22 @@
+params:
+  - name: translations
+    type: object
+    required: true
+    description: translations object from middleware (e.g. translations.translation.greyContainer)
+    params:
+      - name: heading
+        type: string
+        required: false
+        description: heading text displayed inside the container as an h2
+      - name: text
+        type: string
+        required: false
+        description: body text displayed below the heading
+      - name: buttonText
+        type: string
+        required: false
+        description: label for the call-to-action button link
+  - name: buttonHref
+    type: string
+    required: false
+    description: URL the button links to, defaults to "#" if not provided

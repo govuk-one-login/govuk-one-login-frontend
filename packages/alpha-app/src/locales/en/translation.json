@@ -227,7 +227,8 @@
         "step-card": "Step card",
         "submit": "Submit button",
         "text": "Text input",
-        "warning-text": "Warning text"
+        "warning-text": "Warning text",
+        "grey-container": "Grey container"
       }
     },
     "html": {
