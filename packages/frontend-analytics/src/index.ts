@@ -24,7 +24,6 @@ function appInit(
     isDataSensitive: true,
     isPageDataSensitive: true,
     enableGa4Tracking: false,
-    enableUaTracking: false,
     enableFormChangeTracking: false,
     enableFormErrorTracking: false,
     enableFormResponseTracking: false,
@@ -42,11 +41,6 @@ function appInit(
       settings.ga4ContainerId,
       defaultedOptions,
     );
-
-    if (defaultedOptions.enableUaTracking) {
-      window.DI.analyticsGa4.uaContainerId = settings.uaContainerId;
-      window.DI.analyticsUa.init();
-    }
 
     return true;
   } catch (err) {

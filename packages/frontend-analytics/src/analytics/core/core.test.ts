@@ -6,7 +6,6 @@ import type { OptionsInterface } from "./core.interface";
 describe("should initialize the ga4 class", () => {
   const options: OptionsInterface = {
     enableGa4Tracking: true,
-    enableUaTracking: false,
     cookieDomain: "localhost:3000",
     enableFormChangeTracking: true,
     enableFormErrorTracking: true,

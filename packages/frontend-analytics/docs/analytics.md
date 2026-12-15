@@ -7,20 +7,18 @@ No data is gathered without user consent.
 
 ## Overview
 
-We currently push analytics data to Universal Analytics (UA) via a Google Tag Manager (GTM) container.
+We push analytics data to Google Analytics 4 (GA4) via a Google Tag Manager (GTM) container.
 
-As of July 2023, we are in the process of migrating to Google Analytics 4 (GA4). We will push analytics data to
-GA4 via a second GTM container - running both containers in parallel until we are confident to move to the GA4
-implementation only.
+Universal Analytics (UA) has been removed. Only the GA4 container is supported.
 
 ## Implementation
 
-Two important functions are provided from the `src/analytics/index.ts` file. They are both set on global objects `window.DI.analyticsGa4`
-and `window.DI.analyticsUa` when the scripts are loaded in the browser:
+Two important functions are provided from the `src/analytics/index.ts` file. They are set on the global object `window.DI`
+(`appInit`, and the `window.DI.analyticsGa4` instance it creates) when the scripts are loaded in the browser:
 
 ### `appInit` function
 
-This function sets up the `window.DI.analyticsGa4` object and `window.DI.analyticsUa`
+This function sets up the `window.DI.analyticsGa4` object.
 It starts the initialisation of the analytics script.
 
 ### `Analytics` object
@@ -46,7 +44,7 @@ The `analytics.js` file has to be included in the base nunjucks template (e.g: `
 which makes available all the javascript functions described above on the global window object in the browser.
 
 We then call our `appInit` (`src/index.ts`) function (which is now accessible on the global window
-object) in the same base nunjucks template which initialises analytics and the cookie banner. We pass the `containerId`s and `enableGa4Tracking` as parameters, `enableGa4Tracking`, `enableUaTracking` and `domain` as options;
+object) in the same base nunjucks template which initialises analytics and the cookie banner. We pass the `ga4ContainerId` as a parameter, and `enableGa4Tracking` and `cookieDomain` as options;
 these values can be injected by your `setLocal` middleware functions which grabs these values from the current environment.
 
 ## Experiments (A/B testing)
@@ -55,7 +53,7 @@ Pass an `experiments` array to `appInit` options (default `[]`):
 
 ```js
 window.DI.appInit(
-  { ga4ContainerId: "GTM-XXXX", uaContainerId: "" },
+  { ga4ContainerId: "GTM-XXXX" },
   {
     enableGa4Tracking: true,
     experiments: [
