@@ -277,13 +277,15 @@ const globals = {
       {
         error,
         key: `fields.${contentkey}`,
-        label: translate(`fields.${contentkey}.label`).toLowerCase(),
-        legend: translate(`fields.${contentkey}.legend`).toLowerCase(),
-        name: translate([
-          `fields.${contentkey}.name`,
-          `fields.${contentkey}.label`,
-          `fields.${contentkey}.legend`,
-        ]).toLowerCase(),
+        label: (translate(`fields.${contentkey}.label`) || "").toLowerCase(),
+        legend: (translate(`fields.${contentkey}.legend`) || "").toLowerCase(),
+        name: (
+          translate([
+            `fields.${contentkey}.name`,
+            `fields.${contentkey}.label`,
+            `fields.${contentkey}.legend`,
+          ]) || ""
+        ).toLowerCase(),
       },
       error.args,
     );
