@@ -19,7 +19,6 @@ export class Analytics {
   enableFormChangeTracking: boolean;
   enableSelectContentTracking: boolean;
   enableFormErrorTracking: boolean;
-  uaContainerId: string | undefined;
   pageViewTracker: PageViewTracker | undefined;
   navigationTracker: NavigationTracker | undefined;
   formChangeTracker: FormChangeTracker | undefined;
@@ -52,7 +51,6 @@ export class Analytics {
 
     this.pageViewTracker = new PageViewTracker({
       enableGa4Tracking: options.enableGa4Tracking,
-      enableUaTracking: options.enableUaTracking,
       enableFormChangeTracking: options.enableFormChangeTracking,
       enableFormErrorTracking: options.enableFormErrorTracking,
       enableFormResponseTracking: options.enableFormResponseTracking,

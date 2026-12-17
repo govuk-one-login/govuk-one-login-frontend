@@ -43,7 +43,6 @@ import {
   setPageTitle,
   setStatusCode,
   setTaxonomyValues,
-  setUaContainerId,
 } from "./config/gtmMiddleware";
 import { i18nextConfigurationOptions } from "./config/i18next";
 import { checkSessionAndRedirect } from "./config/middleware";
@@ -195,7 +194,6 @@ loadAssets(app, "public/**/*");
 
 app.use(express.urlencoded({ extended: true }));
 app.use(setGa4ContainerId);
-app.use(setUaContainerId);
 app.use(setStatusCode);
 app.use(setTaxonomyValues);
 app.use(setPageTitle);

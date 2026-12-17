@@ -182,12 +182,10 @@
       window
         .DI
         .appInit({
-          ga4ContainerId: "{{ga4ContainerId}}",
-          uaContainerId: "{{uaContainerId}}"
+          ga4ContainerId: "{{ga4ContainerId}}"
         }, {
           isDataSensitive: false,
           disableGa4Tracking: {{isGa4Disabled}},
-          disableUaTracking: {{isUaDisabled}},
           cookieDomain: "{{analyticsCookieDomain}}"
         });
     {% endif %}

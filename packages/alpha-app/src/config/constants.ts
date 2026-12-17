@@ -1,5 +1,4 @@
 const GA4_CONTAINER_ID = "GTM-KD86CMZ";
-const UA_CONTAINER_ID = "GTM-TK92W68";
 
 const ROUTE_INFO = [
   {
@@ -132,4 +131,4 @@ const ROUTE_INFO = [
   },
 ];
 
-export { GA4_CONTAINER_ID, ROUTE_INFO, UA_CONTAINER_ID };
+export { GA4_CONTAINER_ID, ROUTE_INFO };

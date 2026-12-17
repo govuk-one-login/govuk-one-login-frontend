@@ -417,7 +417,7 @@ The flag **names** are unchanged from V4. The breaking change is that all flags 
 | `enableFormChangeTracking` | `true` | `false` |
 | `enableSelectContentTracking` | `true` | `false` |
 
-The flags `isDataSensitive`, `isPageDataSensitive`, and `enableUaTracking` are **unchanged**.
+The flags `isDataSensitive` and `isPageDataSensitive` are **unchanged**.
 
 ### Migration steps
 

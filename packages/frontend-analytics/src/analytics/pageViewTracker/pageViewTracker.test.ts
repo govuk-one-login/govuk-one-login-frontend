@@ -34,7 +34,6 @@ const getOptions = (
   cookieDomain: "localhost",
   isDataSensitive: true,
   enableGa4Tracking: true,
-  enableUaTracking: false,
   enableFormChangeTracking: true,
   enableFormErrorTracking: true,
   enableFormResponseTracking: true,

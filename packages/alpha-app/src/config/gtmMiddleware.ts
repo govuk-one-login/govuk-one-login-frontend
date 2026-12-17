@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { logger } from "../utils/logger";
-import { GA4_CONTAINER_ID, ROUTE_INFO, UA_CONTAINER_ID } from "./constants";
+import { GA4_CONTAINER_ID, ROUTE_INFO } from "./constants";
 
 // This function makes sure that the GA4 Container ID is accessible to all pages,
 // so we don't have to repeat it in every route
@@ -12,15 +12,6 @@ const setGa4ContainerId = (
 ) => {
   //     Set the GA4 Container ID in (locals) that all pages can see.
   res.locals.ga4ContainerId = GA4_CONTAINER_ID;
-  next(); // Pass control to the next middleware function
-};
-
-// This function makes sure that the UA Container ID is accessible to all pages,
-//so we don't have to repeat it in every route
-
-const setUaContainerId = (_req: Request, res: Response, next: NextFunction) => {
-  //     Set the UA Container ID in (locals) that all pages can see.
-  res.locals.uaContainerId = UA_CONTAINER_ID;
   next(); // Pass control to the next middleware function
 };
 
@@ -81,5 +72,4 @@ export {
   setPageTitle,
   setStatusCode,
   setTaxonomyValues,
-  setUaContainerId,
 };
