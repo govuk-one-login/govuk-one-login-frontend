@@ -13,9 +13,9 @@
       "frontend-device-intelligence",
       "frontend-passthrough-headers",
       "frontend-ui",
-      "frontend-vital-signs"
-    ],
-    "changelog": {
+      "frontend-vital-signs",
+      "overload-protection"
+    ],    "changelog": {
       "projectChangelogs": {
         "createRelease": "github"
       }
