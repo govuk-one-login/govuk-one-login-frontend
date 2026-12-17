@@ -1,0 +1,15 @@
+@import "../../../../node_modules/govuk-frontend/dist/govuk/base.scss";
+
+.grey-container {
+  background-color: govuk-tint(govuk-colour("black"), 95);
+  padding-bottom: 0;
+  gap: 0;
+  box-sizing: border-box;
+
+  // Desktop (tablet+) — overrides the mobile govuk-!-static-* utility classes
+  @include govuk-media-query($from: desktop) {
+    padding-left: govuk-spacing(6) !important;
+    padding-right: govuk-spacing(6) !important;
+    margin-bottom: govuk-spacing(2) !important;
+  }
+}

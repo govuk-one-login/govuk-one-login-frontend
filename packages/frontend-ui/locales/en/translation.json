@@ -78,5 +78,10 @@
   },
   "stepCard": {
     "header": "Complete the following steps"
+  },
+  "greyContainer": {
+    "heading": "Finish what you wanted to do",
+    "text": "You must continue to the service for the next steps.",
+    "buttonText": "Continue to the service"
   }
 }
