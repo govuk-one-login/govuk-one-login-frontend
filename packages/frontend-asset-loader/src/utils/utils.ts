@@ -23,6 +23,7 @@ export const getDuplicateHashedFileName = (
   return null;
 };
 
+/** @lintignore Exported for tests */
 export const isValidHashName = (
   hashName: string,
   hashStart: string,

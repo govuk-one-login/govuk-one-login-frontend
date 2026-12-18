@@ -11,6 +11,7 @@ export interface ComponentInterface {
   [key: string]: string | string[] | number | boolean | ComponentInterface;
 }
 
+/** @lintignore Exported for tests */
 export const components: { [name: string]: () => Promise<ComponentInterface> } =
   {
     hardware: getHardwareInfo,

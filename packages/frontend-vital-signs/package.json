@@ -37,9 +37,10 @@
   "types": "./build/esm/index.d.ts",
   "dependencies": {
     "@govuk-one-login/frontend-logger": "^0.0.2",
-    "pino": "^10.1.0"
+    "@types/express": "^4.17.0 || ^5.0.0"
   },
   "peerDependencies": {
-    "@govuk-one-login/frontend-logger": "^0.0.2"
+    "@govuk-one-login/frontend-logger": "^0.0.2",
+    "express": "^4.21.2 || ^5.0.0"
   }
 }

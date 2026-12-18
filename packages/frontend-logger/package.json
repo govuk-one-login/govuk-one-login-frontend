@@ -29,7 +29,9 @@
     "url": "https://github.com/govuk-one-login/govuk-one-login-frontend/issues"
   },
   "homepage": "https://github.com/govuk-one-login/govuk-one-login-frontend#readme",
-  "devDependencies": {},
+  "dependencies": {
+    "pino": "^10.1.0"
+  },
   "exports": {
     ".": {
       "import": "./build/esm/index.js",

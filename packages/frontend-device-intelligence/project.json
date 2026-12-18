@@ -21,6 +21,7 @@
       "options": {
         "command": "biome format packages/frontend-device-intelligence/src"
       }
-    }
+    },
+    "test:dependencies": {}
   }
 }

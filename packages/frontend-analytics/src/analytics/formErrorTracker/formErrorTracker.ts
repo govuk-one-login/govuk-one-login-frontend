@@ -16,6 +16,8 @@ import type {
 import { getFormElement } from "../formTracker/formTrackerUtils/getFieldValues/getFieldValues";
 import { getSectionValue } from "../formTracker/formTrackerUtils/getSectionValue/getSectionValue";
 import { getSubmitUrl } from "../formTracker/formTrackerUtils/getSubmitUrl/getSubmitUrl";
+import { getErrorFields } from "./errorFields";
+import { getErrorMessage } from "./errorMessage";
 
 /**
  * Tracks error in a form and sends data to the analytics platform.
@@ -70,55 +72,4 @@ export function trackFormError(enabled: boolean = false) {
     logger.error("Error in trackFormError", err);
     return;
   }
-}
-
-/**
-   Retrieve the text content of an error message associated with a specific form field.
-
-   * @param {FormField} field - The form field.
-   * @return returns a string representing the text content of the error message associated with the specified form field. 
-   * If no error message is found, it returns the string "undefined
-  */
-export function getErrorMessage(field: FormField) {
-  // Try standard GOV.UK ID convention first
-  const error = document.getElementById(`${field.id}-error`);
-  if (error) {
-    return error.textContent?.trim();
-  }
-
-  // Fall back to traversing the DOM for custom IDs
-  const formGroup = document
-    .getElementById(field.id)
-    ?.closest(".govuk-form-group--error");
-  const groupError = formGroup?.querySelector(".govuk-error-message");
-  return groupError?.textContent?.trim() ?? "undefined";
-}
-
-/**
- * Querys first input, textarea, or select element within each form group that has an error message.
- * If element is found, creates a FormField object with information about the element
- * (id, name, value, type) and pushes this FormField object into the errorFields array.
- *
- * @return {FormField[]} elements - The array containing information about form fields associated with errors..
- */
-export function getErrorFields(): FormField[] {
-  const errorFields: FormField[] = [];
-  const formGroups = document.querySelectorAll(".govuk-form-group--error");
-
-  formGroups.forEach((formGroup) => {
-    const element = formGroup.querySelector(
-      "input, textarea,select,password,checkbox",
-    ) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
-
-    if (element) {
-      errorFields.push({
-        id: element.id,
-        name: element.name,
-        value: element.value,
-        type: element.type,
-      });
-    }
-  });
-
-  return errorFields;
 }

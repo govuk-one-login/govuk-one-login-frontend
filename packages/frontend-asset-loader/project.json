@@ -21,6 +21,7 @@
       "options": {
         "command": "biome format packages/frontend-asset-loader/src"
       }
-    }
+    },
+    "test:dependencies": {}
   }
 }

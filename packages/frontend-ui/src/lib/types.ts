@@ -46,8 +46,6 @@ export type FieldOptions = {
 
 export type TranslateFn = (key: Key, options?: object) => string;
 
-export type Conditionals = { [key: string]: unknown };
-
 export type FieldLabel = {
   text: string;
   classes: string;

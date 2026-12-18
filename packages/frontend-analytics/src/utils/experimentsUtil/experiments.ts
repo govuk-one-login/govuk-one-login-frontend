@@ -5,6 +5,7 @@ export interface Experiment {
   experimentGroup: string;
 }
 
+/** @lintignore Exported for tests */
 export const EXPERIMENTS_STORAGE_KEY = "di_analytics_experiments";
 
 const isExperiment = (value: unknown): value is Experiment => {

@@ -21,6 +21,7 @@
       "options": {
         "command": "biome format packages/alpha-component/src"
       }
-    }
+    },
+    "test:dependencies": {}
   }
 }
