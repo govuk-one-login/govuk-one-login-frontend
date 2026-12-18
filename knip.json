@@ -1,15 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "tags": [
-    "-lintignore"
-  ],
-  "entry": [
-    "./src/index.ts!"
-  ],
+  "tags": ["-lintignore"],
+  "entry": ["./src/index.ts!"],
   "project": [
     "src/**/*.ts!",
     "!src/test/**/*",
+    "!**/__tests__/**",
+    "!**/__mocks__/**",
     "!**/*.spec.ts",
     "!**/*.test.ts"
-  ]
+  ],
+  "ignore": ["src/lib/script.ts", "**/__tests__/**"]
 }

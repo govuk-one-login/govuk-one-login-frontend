@@ -13,7 +13,8 @@ import type {
   TranslateFn,
 } from "./types";
 
-const globals = {
+/** @lintignore Exported for tests */
+export const globals = {
   isArray(arr: unknown) {
     return Array.isArray(arr);
   },
@@ -345,4 +346,4 @@ const addGlobals = (env: NunjucksEnvironment) => {
   }
 };
 
-export { addGlobals, globals };
+export { addGlobals };

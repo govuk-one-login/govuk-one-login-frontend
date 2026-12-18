@@ -11,7 +11,8 @@ type GlobalThis = {
   };
 };
 
-const filters = {
+/** @lintignore Exported for tests */
+export const filters = {
   capscase(txt: string) {
     if (typeof txt !== "string") return txt;
     return txt.substr(0, 1).toUpperCase() + txt.substr(1);
@@ -96,4 +97,4 @@ const addFilters = (env: NunjucksEnvironment) => {
     );
 };
 
-export { addFilters, filters };
+export { addFilters };

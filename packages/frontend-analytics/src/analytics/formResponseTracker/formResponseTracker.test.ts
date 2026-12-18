@@ -1,9 +1,10 @@
 import { acceptCookies, rejectCookies } from "../../../test/utils";
 import { PACKAGE_VERSION } from "../..";
 import * as pushToDataLayer from "../../utils/pushToDataLayerUtil/pushToDataLayer";
-import { FREE_TEXT_FIELD_TYPE } from "../formTracker/formTracker";
 import type { FormEventInterface } from "../formTracker/formTracker.interface";
 import { FormResponseTracker } from "./formResponseTracker";
+
+const FREE_TEXT_FIELD_TYPE = "free text field";
 
 describe("form with multiple fields", () => {
   const action = new Event("submit", {
